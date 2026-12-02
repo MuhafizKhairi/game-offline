@@ -1,8 +1,7 @@
 # Peta Aset — Azur Lane Offline
 
-> Tanggal: 2 Des 2026. Sumber data: file hash Azurex + data JSON lokal + docs PaintingExtract.
+> Tanggal: 2 Des 2026 (diperbarui setelah REA APK/OBB 9.3.23 — lihat §8). Sumber data: file hash Azurex + data JSON lokal + docs PaintingExtract + **OBB asli 9.3.23 dari Drive user**.
 > **Semua angka di bawah ini dihitung langsung dari file lokal** (`wc -l` dan Python).
-> **Tidak ada APK/bundle yang di-download dalam pekerjaan ini.**
 >
 > ⚠️ **Yang SUDAH terpetakan** = ada bukti langsung di file hash/data lokal.
 > ⚠️ **BELUM TERVERIFIKASI** = hanya diketahui dari docs/repo lain, belum ada bukti
@@ -144,10 +143,10 @@ Background stage/dorm/lokasi (contoh: `bg/bg_aircraft_future`, `bg/bg_amahara_3`
 | `skillicon/` / `equips/` / `props/` / `emoji/` / `aircrafticon/` | `hashes.csv` | ✅ SUDAH terpetakan |
 | `shipmodels/` / `shipyardicon/` / `herohrzicon/` | `hashes.csv` | ✅ SUDAH terpetakan (daftarnya; fungsi persis tiap bundle belum terverifikasi) |
 | `enemies/` / `spweapon/` | `hashes.csv` (358 / 257) | ✅ SUDAH terpetakan |
-| `char/` (Spine chibi) | Hanya dari docs PaintingExtract + Azurex `extract.py` | ❌ **BELUM TERVERIFIKASI** — 0 entri `char/` di `hashes.csv` |
-| `live2d/` | Hanya dari docs + `internal/unity` Belfast; `hashes-live2d.csv` **kosong** | ❌ **BELUM TERVERIFIKASI** — tidak ada daftar bundle di snapshot ini |
-| `dorm/` (furniture/dekor) | Hanya dari docs; `hashes-dorm.csv` **kosong** | ❌ **BELUM TERVERIFIKASI** |
-| `map/` | Hanya dari docs; `hashes-map.csv` **kosong** | ❌ **BELUM TERVERIFIKASI** |
+| `char/` (Spine chibi) | Hanya dari docs PaintingExtract + Azurex `extract.py`; **0 bundle + 0 entri hash di OBB 9.3.23 (lihat §8)** | ❌ **BELUM TERVERIFIKASI — hanya dari hot-update CDN** |
+| `live2d/` | **OBB 9.3.23: 7 bundle di OBB** (`biaoqiang`, `lafei`, `lingbo`, `mingshi`, `shengluyisi_2`, `xuefeng`, `z23`); `hashes-live2d.csv` OBB 5 entri (lihat §8) | ⚠️ **Sebagian terpetakan (starter saja)** — sisa Live2D hanya di hot-update CDN |
+| `dorm/` (furniture/dekor) | Hanya dari docs; `hashes-dorm.csv` **kosong** di Azurex dan di OBB; di OBB furniture ada sebagai `furnitureicon` (3.997) / `sfurniture` (1.188) / `furnitures` (75) | ⚠️ **Sebagian terpetakan (ikon + furniture, bukan folder `dorm/`)** |
+| `map/` | OBB 9.3.23: `map/` 40 bundle + `mapres/` 83 bundle; `hashes-map.csv` kosong di Azurex dan OBB | ⚠️ **Sebagian terpetakan (OBB)** |
 | `bgm/` (terpisah dari `cue/`) | `hashes-bgm.csv` **kosong** | ❌ **BELUM TERVERIFIKASI** sebagai daftar terpisah (BGM ada di dalam `cue/` di `hashes.csv`) |
 | `cipher/` | `hashes-cipher.csv` **kosong** | ❌ **BELUM TERVERIFIKASI** |
 | `shipyard` / `banner` (gambar pelabuhan & banner skin) | Hanya dari docs pemetaan | ❌ **BELUM TERVERIFIKASI** dari file hash lokal |
@@ -216,3 +215,41 @@ di `ship_data_group.json` (Belfast EN).
 Setelah APK dari user diterima: jalankan `azl download EN` (atau extract APK/OBB),
 hitung ulang semua file hash di atas, dan perbarui file ini — pindahkan baris
 "belum terverifikasi" ke "sudah terpetakan" hanya dengan angka hasil hitung yang baru.
+
+---
+
+## 8. Verifikasi dari OBB asli 9.3.23 (2 Des 2026 — XAPK dari Drive user)
+
+Sumber: `apk/AzurLane-9.3.23.xapk` (SHA256 `85c5c600…`), OBB `main.93023.com.YoStarEN.AzurLane.obb`
+(SHA256 `1265d94b…`, 1.810.147.633 byte, **38.141 file**). Detail REA lengkap di
+`apk/REA-AZUR-LANE-9.3.23.md`. Unity **2022.3.62f3**, IL2CPP (bukan Mono).
+
+### 8.1 Yang berubah status berkat OBB
+
+| Item | Sebelum (Azurex saja) | Sesudah (OBB 9.3.23) |
+|---|---|---|
+| `hashes.csv` | 26.031 baris | **37.588 baris di OBB** (manifest bundle yang ikut di OBB — lebih besar dari Azurex, kategori/versionType berbeda, **jangan dijumlah mentah**) |
+| `painting/` | Daftar CDN 10.569 bundle | **Di OBB hanya 74 bundle = 37 kapal starter × 2** (`<nama>.ys` + `<nama>_tex.ys`); `hashes-painting.csv` OBB 73 baris. **Sisa ~10.495 bundle painting hanya di hot-update CDN** |
+| `live2d/` | File hash kosong (0) | **7 bundle di OBB**: `biaoqiang`, `lafei`, `lingbo`, `mingshi`, `shengluyisi_2`, `xuefeng`, `z23`; `hashes-live2d.csv` OBB berisi 5 entri (2 bundle tanpa baris hash di file itu). **Sisa Live2D hanya di hot-update CDN** |
+| `paintingface/` | Daftar CDN 2.282 | **6 bundle di OBB**; sisanya hot-update CDN |
+| `char/` (Spine chibi) | 0 entri | **Tetap 0 — tidak ada bundle `char/` di OBB dan tidak ada entri di semua file hash OBB.** Chibi Spine hanya dari hot-update CDN (atau di dalam bundle lain — belum terverifikasi). Ini yang paling bolong |
+| `cue/` | Daftar 2.203 + cv 2.828 | **15 bundle `cue/` di OBB** (sisanya hot-update) |
+| `bg/` | Daftar 1.322 | **16 bundle di OBB** |
+| `map/` | File hash kosong | **`map/` 40 + `mapres/` 83 bundle di OBB** |
+| `dorm/` | File hash kosong | Folder `dorm/` tetap tidak ada; furniture di OBB sebagai `furnitureicon` 3.997 / `sfurniture` 1.188 / `furnitures` 75 |
+| `assets/bin/Data/` | Tidak diketahui | **320 file hash-named, 37.985.052 byte** — file data Unity (serialized asset, diawali `2022.3.62f3`), direferensikan dari `globalgamemanagers` di APK |
+
+### 8.2 Folder AssetBundles terbesar di OBB (dihitung dari `unzip -l`)
+
+`furnitureicon` 3.997, `artresource` 2.936, `squareicon` 2.826, `qicon` 2.781,
+`shipyardicon` 2.533, `herohrzicon` 2.530, `skillicon` 1.797, `equips` 1.738,
+`item` 1.735, `props` 1.547, `sfurniture` 1.188, `effect` 1.056, `memoryicon` 675,
+`neweducateicon` 674, `enemies` 346, `levelmap` 318, `world` 241, `spweapon` 239,
+`emoji` 218, `ui` 217. Total `assets/AssetBundles/` di OBB: **37.798 file, 1.771.647.178 byte**.
+
+### 8.3 Yang MASIH belum terverifikasi setelah OBB
+
+1. **Semua `char/` Spine chibi** — 0 di OBB; butuh hot-update CDN (`azl download EN` / login client sekali).
+2. **Sisa painting (~10.495 bundle), sisa Live2D, sisa `paintingface` (~2.276), sisa `cue/`/voice/BGM** — hanya di hot-update CDN (±6 GB pasca-login).
+3. Overlap md5 antara `hashes.csv` OBB (37.588) vs `hashes.csv` Azurex (26.031) vs `hashes-painting.csv` / `hashes-cv.csv` — belum dibandingkan.
+4. Isi tiap bundle (baru daftar nama + ukuran yang terpetakan; isi Texture2D/Mesh/Live2D di dalamnya butuh extract per bundle dengan AssetStudio/UnityPy/`azurpaint`).
