@@ -1,0 +1,40 @@
+# === ASET BERHAK CIPTA & FILE BESAR — JANGAN PUSH ===
+# Aset hasil rip (painting, Live2D, suara, BGM, UI art) milik Manjuu/YoStar.
+# Jangan push ke repo publik (risiko DMCA/takedown). Simpan lokal saja.
+assets/
+client/
+*.apk
+*.xapk
+*.obb
+*.zip
+*.rar
+*.7z
+
+# === HASIL DECOMPILE / REA (lokal saja) ===
+client/decompiled/
+*.il2cpp/
+global-metadata.dat
+
+# === DATABASE & CACHE RUNTIME ===
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.cache/
+.cache
+data/belfast.db
+
+# === BUILD OUTPUT ===
+bin/
+build/
+dist/
+node_modules/
+*.log
+
+# === OS / EDITOR ===
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

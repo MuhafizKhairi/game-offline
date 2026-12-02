@@ -1,0 +1,11 @@
+# Submodule yang direncanakan untuk game-offline
+# Format: <path-di-repo> <url-upstream> <commit-pin> <catatan>
+# Daftar ini hanya rencana — belum ada submodule yang ditambahkan.
+# Lihat docs/SUBMODULES.md untuk penjelasan dan risikonya.
+server https://github.com/ggmolly/belfast 8eaa50b server-utama
+data https://github.com/AzurLaneTools/AzurLaneData 4cca5c2 data-EN-tertinggal-9.2.557-pakai-server-data-saja-bila-perlu
+lua https://github.com/AzurLaneTools/AzurLaneLuaScripts 1281be757 lua-EN-9.3.397
+tools https://github.com/Fernando2603/Azurex f1fd344 downloader-extractor-parser
+tools/painting-extract https://github.com/azurlane-doujin/AzurLanePaintingExtract-v1.0 0aaeae2 opsional-arsip-2021
+# REFERENSI SAJA, JANGAN jadi submodule:
+# https://github.com/Moli13337/Azurlane f3c4533 server-Kotlin-setengah-jadi
