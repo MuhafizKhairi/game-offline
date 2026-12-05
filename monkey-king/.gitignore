@@ -1,0 +1,25 @@
+# Build cache & file intermediate (tidak perlu di-push)
+06_Output_Release/_work/
+06_Output_Release/base_assets_patched/
+06_Output_Release/save_backup/
+04_Extra_CDN_Assets/
+
+# Test harness temporary outputs
+05_Build_And_Repack_Tools/test_harness/writable/userdata/*
+!05_Build_And_Repack_Tools/test_harness/writable/userdata/.keep
+*.log
+*.tmp
+*.bak
+
+# Signing key pribadi (jangan pernah push keystore pribadi ke repo publik)
+*.jks
+*.keystore
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.vscode/
+.idea/
